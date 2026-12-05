@@ -123,6 +123,16 @@ button:focus-visible {
   display: block;
   width: auto;
   height: 38px;
+  /* Swings from its clip end when dragged or flicked (script.js) */
+  transform-origin: 50% 4%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+}
+
+.wordmark-logo.is-dragging {
+  cursor: grabbing;
 }
 
 .nav-links {

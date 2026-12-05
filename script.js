@@ -174,5 +174,93 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   }
 })();
 
+// ── Swinging carabiner logo ──────────────────────────
+// Damped pendulum on the header logo: drag or flick it and it swings back.
+// Only the <img> is transformed, never an ancestor of .nav-links.
+(() => {
+  const logo = document.querySelector('.wordmark-logo');
+  if (!logo || reduceMotion) return;
+
+  const STIFFNESS = 38, DAMPING = 3, MAX_ANGLE = 1.3;
+  let angle = 0, speed = 0, dragging = false, moved = false, running = false;
+  let last = 0, prevAngle = 0, prevTime = 0;
+
+  function pivot() {
+    const r = logo.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height * 0.04];
+  }
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    if (!dragging) {
+      speed += (-STIFFNESS * Math.sin(angle) - DAMPING * speed) * dt;
+      angle += speed * dt;
+    }
+    if (!dragging && Math.abs(angle) < 0.002 && Math.abs(speed) < 0.01) {
+      angle = speed = 0;
+      logo.style.transform = '';
+      running = false;
+      return;
+    }
+    logo.style.transform = `rotate(${angle}rad)`;
+    requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+
+  logo.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = false;
+    prevAngle = angle;
+    prevTime = performance.now();
+    logo.setPointerCapture(e.pointerId);
+    logo.classList.add('is-dragging');
+    start();
+  });
+
+  logo.addEventListener('pointermove', (e) => {
+    if (dragging) {
+      // getBoundingClientRect includes the rotation, so measure from the
+      // untransformed box: temporarily clear it.
+      logo.style.transform = '';
+      const [px, py] = pivot();
+      const a = Math.atan2(-(e.clientX - px), e.clientY - py + 20);
+      const now = performance.now();
+      angle = Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, a));
+      speed = (angle - prevAngle) / Math.max((now - prevTime) / 1000, 0.008);
+      if (Math.abs(angle) > 0.08) moved = true;
+      prevAngle = angle;
+      prevTime = now;
+      logo.style.transform = `rotate(${angle}rad)`;
+    } else if (e.pointerType === 'mouse' && Math.abs(e.movementX) > 2) {
+      // A quick pass of the mouse gives it a nudge
+      const push = Math.max(-15, Math.min(15, e.movementX));
+      speed = Math.max(-6, Math.min(6, speed - push * 0.12));
+      start();
+    }
+  });
+
+  function release() {
+    if (!dragging) return;
+    dragging = false;
+    logo.classList.remove('is-dragging');
+    speed = Math.max(-14, Math.min(14, speed));
+    start();
+  }
+  logo.addEventListener('pointerup', release);
+  logo.addEventListener('pointercancel', release);
+
+  // A drag shouldn't also follow the wordmark's link to #top
+  logo.closest('a').addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); moved = false; }
+  });
+})();
+
 // ── Footer year ──────────────────────────────────────
 document.getElementById('year').textContent = new Date().getFullYear();
