@@ -18,7 +18,7 @@ Plain static HTML/CSS/JS. No framework, no build step, no package.json. Pushing 
 
 - Colors: `--paper #faf9f5` bg, `--ink #1c1b17` text, `--muted`, `--line`/`--line-strong` hairlines, single accent `--accent #23573f` (forest green). Change colors via tokens, not hard-coded values. Note `.site-header` background and `<meta name="theme-color">` duplicate the paper color — update them together.
 - Logo: ZM carabiner mark, as PNGs in `img/` (`logo-mark.png` in the header, `favicon.png`, `apple-touch-icon.png`), cropped from Zach's source image `logo_ZM_Carabiner.jpeg` (kept out of the repo).
-- Fonts (Google Fonts link in `<head>`): Newsreader = display/headings, Schibsted Grotesk = body, Spline Sans Mono = small labels/tags/numbers.
+- Fonts (Google Fonts link in `<head>`): Schibsted Grotesk = headings (600, tight tracking; `--font-display`) and body, Spline Sans Mono = small labels/tags/numbers.
 - Light theme only; no dark mode.
 
 ## Common edits
