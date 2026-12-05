@@ -29,7 +29,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="wordmark">
-        <img class="wordmark-logo" src="img/logo-mark.png" width="55" height="38" alt="" />
+        <img class="wordmark-logo" src="img/logo-mark.png" width="55" height="38" alt="" draggable="false" />
         <span>zachmn</span>
       </a>
       <nav aria-label="Primary">
@@ -49,21 +49,24 @@
 
     <!-- ── Hero ── -->
     <section class="hero" id="top">
-      <p class="kicker" data-reveal>Zach · Minnesota, USA</p>
-      <h1 data-reveal style="--rd: 0.08s">
-        Data engineering and <em>software development</em>.
-      </h1>
-      <p class="hero-sub" data-reveal style="--rd: 0.16s">
-        I design and build data pipelines, automation, and web
-        applications in Python, with a focus on public&#8209;sector and
-        environmental data.
-      </p>
-      <div class="hero-actions" data-reveal style="--rd: 0.24s">
-        <a class="btn btn-solid" href="#projects">View projects</a>
-        <a class="btn btn-line" href="https://github.com/zach-mn" target="_blank" rel="noopener">
-          GitHub
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </a>
+      <div class="hero-panel">
+        <canvas class="hero-topo" aria-hidden="true"></canvas>
+        <p class="kicker" data-reveal>Zach · Minnesota, USA</p>
+        <h1 data-reveal style="--rd: 0.08s">
+          Data engineering and <em>software development</em>.
+        </h1>
+        <p class="hero-sub" data-reveal style="--rd: 0.16s">
+          I design and build data pipelines, automation, and web
+          applications in Python, with a focus on public&#8209;sector and
+          environmental data.
+        </p>
+        <div class="hero-actions" data-reveal style="--rd: 0.24s">
+          <a class="btn btn-solid" href="#projects">View projects</a>
+          <a class="btn btn-line" href="https://github.com/zach-mn" target="_blank" rel="noopener">
+            GitHub
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
