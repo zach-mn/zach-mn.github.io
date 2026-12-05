@@ -9,15 +9,16 @@ Plain static HTML/CSS/JS. No framework, no build step, no package.json. Pushing 
 
 | File | What's in it |
 |---|---|
-| `index.html` | All content: header/nav, hero, About (01), Projects (02), Contact (03), footer. Meta/OG tags and an inline SVG favicon in `<head>`. |
+| `index.html` | All content: header/nav, hero, About (01), Projects (02), Contact (03), footer. Meta/OG tags and favicon links (to `img/`) in `<head>`. |
 | `style.css` | Everything visual. Design tokens live in `:root` (colors, fonts, widths). Sections are marked with `/* ── Name ── */` banners. Mobile breakpoint is a single `@media (max-width: 720px)` block near the end. |
 | `script.js` | Scroll-reveal (IntersectionObserver), header hairline on scroll, mobile menu toggle, footer year. |
 | `_config.yml` | Only used to keep repo docs (this file, etc.) out of the published site. |
 
 ## Design system (current: "warm-paper editorial", commit 3585001)
 
-- Colors: `--paper #faf9f5` bg, `--ink #1c1b17` text, `--muted`, `--line`/`--line-strong` hairlines, single accent `--accent #23573f` (forest green). Change colors via tokens, not hard-coded values. Note `.site-header` background and `<meta name="theme-color">` and the favicon data-URI duplicate the paper/accent colors — update them together.
-- Fonts (Google Fonts link in `<head>`): Newsreader = display/headings, Schibsted Grotesk = body, Spline Sans Mono = small labels/tags/numbers.
+- Colors: `--paper #faf9f5` bg, `--ink #1c1b17` text, `--muted`, `--line`/`--line-strong` hairlines, single accent `--accent #23573f` (forest green). Change colors via tokens, not hard-coded values. Note `.site-header` background and `<meta name="theme-color">` duplicate the paper color — update them together.
+- Logo: ZM carabiner mark, as PNGs in `img/` (`logo-mark.png` in the header, `favicon.png`, `apple-touch-icon.png`), cropped from Zach's source image `logo_ZM_Carabiner.jpeg` (kept out of the repo).
+- Fonts (Google Fonts link in `<head>`): Schibsted Grotesk = headings (600, tight tracking; `--font-display`) and body, Spline Sans Mono = small labels/tags/numbers.
 - Light theme only; no dark mode.
 
 ## Common edits
