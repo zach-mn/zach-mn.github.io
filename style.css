@@ -121,13 +121,8 @@ button:focus-visible {
 
 .wordmark-logo {
   display: block;
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-}
-
-.wordmark-dot {
-  color: var(--accent);
+  width: auto;
+  height: 38px;
 }
 
 .nav-links {
