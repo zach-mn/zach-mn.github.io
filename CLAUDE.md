@@ -9,7 +9,7 @@ Plain static HTML/CSS/JS. No framework, no build step, no package.json. Pushing 
 
 | File | What's in it |
 |---|---|
-| `index.html` | All content: header/nav, hero, About (01), Projects (02), Contact (03), footer. Meta/OG tags and an inline SVG favicon in `<head>`. |
+| `index.html` | All content: header/nav, hero, About (01), Projects (02), Contact (03), footer. Meta/OG tags and favicon links (to `img/`) in `<head>`. |
 | `style.css` | Everything visual. Design tokens live in `:root` (colors, fonts, widths). Sections are marked with `/* ── Name ── */` banners. Mobile breakpoint is a single `@media (max-width: 720px)` block near the end. |
 | `script.js` | Scroll-reveal (IntersectionObserver), header hairline on scroll, mobile menu toggle, footer year. |
 | `_config.yml` | Only used to keep repo docs (this file, etc.) out of the published site. |
